@@ -1,0 +1,18 @@
+{
+  "penanganan_nilai_tidak_dikenal": "Nilai di luar kamus mapping dipetakan ke 'Tidak Diketahui' menggunakan .fillna('Tidak Diketahui') setelah .str.strip().str.lower() agar tidak hilang diam-diam.",
+  "mappings": {
+    "asal_pengunjung": {
+      "wna": "Mancanegara",
+      "turis asing": "Mancanegara",
+      "mancanegara": "Mancanegara",
+      "domestik": "Domestik",
+      "lokal": "Domestik"
+    },
+    "jenis_tiket": {
+      "reguler": "Reguler",
+      "vip": "VIP",
+      "student": "Pelajar",
+      "pelajar": "Pelajar"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+nama_kolom,tipe_data,satuan,definisi,rentang_nilai,contoh_nilai,n_missing,pct_missing,n_unik,wajib_isi,sumber_kolom
+id_tiket,object,-,Identitas unik setiap transaksi tiket event budaya,"TK1078, TK1015, TK1029, TK1040 ...",TK1078,0,0.0,150,True,mentah
+tanggal_event,object,tanggal,Tanggal pelaksanaan event pada berkas sumber,"2026-01-03 00:00:00, 2026-01-04 00:00:00, 2026-01-06 00:00:00, 2026-01-08 00:00:00 ...",2026-01-03 00:00:00,0,0.0,122,True,mentah
+nama_event,object,-,Nama event seni dan budaya di Bali,"Sanur Village Festival, Festival Seni Badung, Pesta Kesenian Bali, Ubud Writers Festival ...",Sanur Village Festival,0,0.0,5,True,mentah
+kabupaten,object,-,Kabupaten atau kota lokasi penyelenggaraan event,"Denpasar, Badung, Gianyar",Denpasar,0,0.0,3,True,mentah
+jenis_tiket,object,-,"Jenis tiket setelah normalisasi baku (Reguler, Pelajar, VIP)","Reguler, Pelajar, VIP",Reguler,0,0.0,3,True,turunan
+asal_pengunjung,object,-,"Asal pengunjung setelah normalisasi baku (Mancanegara, Domestik)","Mancanegara, Domestik",Mancanegara,0,0.0,2,True,turunan
+jumlah_tiket,int64,tiket,Jumlah tiket yang dibeli dalam satu transaksi,1 - 8,4,0,0.0,8,True,mentah
+harga_satuan,int64,IDR,Harga per satu tiket event dalam rupiah,50000 - 250000,50000,0,0.0,4,True,mentah
+durasi_menit,int64,menit,Lama durasi pelaksanaan event dalam menit,50 - 237,206,0,0.0,105,True,mentah
+komentar,object,-,Teks komentar pengunjung mengenai event,"Sound system kurang jelas :(,  antrean panjang, tapi tarian Legong memukau , Tempat duduk penuh, panas sekali..., Harga tiket pelajar sangat membantu. ...",Sound system kurang jelas :(,0,0.0,5,True,mentah
+jenis_tiket_raw,object,-,Nilai jenis_tiket asli sebelum normalisasi untuk penelusuran,"REGULER, pelajar, VIP, Student ...",REGULER,0,0.0,8,True,mentah
+asal_pengunjung_raw,object,-,Nilai asal_pengunjung asli sebelum normalisasi untuk penelusuran,"Turis Asing, WNA, lokal, domestik ...",Turis Asing,0,0.0,6,True,mentah
+tanggal_event_raw,object,-,Nilai tanggal_event asli sebelum parsing tanggal,"2026-01-03 00:00:00, 2026-01-04 00:00:00, 2026-01-06 00:00:00, 2026-01-08 00:00:00 ...",2026-01-03 00:00:00,0,0.0,122,True,mentah
+komentar_raw,object,-,Teks komentar asli sebelum pembersihan tanda baca dan spasi,"Sound system kurang jelas :(,  antrean panjang, tapi tarian Legong memukau , Tempat duduk penuh, panas sekali..., Harga tiket pelajar sangat membantu. ...",Sound system kurang jelas :(,0,0.0,5,True,mentah
+tanggal,datetime64[ns],tanggal,Tanggal event terstandarisasi format YYYY-MM-DD,2026-01-03 - 2026-11-06,2026-01-03,0,0.0,108,True,turunan
+tahun,int64,tahun,Tahun kalender dari kolom tanggal,2026 - 2026,2026,0,0.0,1,True,turunan
+bulan,int64,bulan (1-12),Angka bulan dari kolom tanggal,1 - 11,1,0,0.0,10,True,turunan
+nama_bulan,object,-,Nama bulan dari kolom tanggal,"January, February, March, April ...",January,0,0.0,10,True,turunan
+kuartal,int64,kuartal (1-4),Kuartal tahun (1-4) dari kolom tanggal,1 - 4,1,0,0.0,4,True,turunan
+hari,object,-,Nama hari dalam bahasa Indonesia (Senin-Minggu),"Sabtu, Minggu, Selasa, Kamis ...",Sabtu,0,0.0,7,True,turunan
+akhir_pekan,bool,boolean,"True bila tanggal jatuh pada Sabtu atau Minggu, False bila hari kerja","False, True",True,0,0.0,2,True,turunan
+komentar_bersih,object,-,Komentar huruf kecil setelah tanda baca dan spasi berlebih dibuang,"sound system kurang jelas, antrean panjang tapi tarian legong memukau, tempat duduk penuh panas sekali, harga tiket pelajar sangat membantu ...",sound system kurang jelas,0,0.0,5,True,turunan
+komentar_token,object,-,Token kata hasil pemisahan komentar_bersih dipisah tanda '|',"sound|system|kurang|jelas, antrean|panjang|tapi|tarian|legong|memukau, tempat|duduk|penuh|panas|sekali, harga|tiket|pelajar|sangat|membantu ...",sound|system|kurang|jelas,0,0.0,5,True,turunan
+total_transaksi,int64,IDR,Total nilai transaksi bruto (jumlah_tiket dikali harga_satuan),50000 - 2000000,200000,0,0.0,24,True,turunan
+harga_per_menit,float64,IDR/menit,Nilai transaksi dibagi durasi event dalam menit,212.77 - 38461.54,970.87,0,0.0,140,True,turunan
+kategori_durasi,object,-,"Klasifikasi lama event: Singkat (<=90m), Sedang (91-165m), Panjang (>165m)","Panjang (>165m), Singkat (<=90m), Sedang (91-165m)",Panjang (>165m),0,0.0,3,True,turunan
+segmen_nilai_transaksi,object,-,"Segmentasi ukuran transaksi: Rendah, Menengah, Tinggi","Rendah, Menengah, Tinggi",Rendah,0,0.0,3,True,turunan
+tiket_ma7,float64,tiket,Rata-rata bergerak 7 transaksi terakhir terurut tanggal untuk jumlah_tiket,2.43 - 6.14,4.0,0,0.0,29,True,turunan
+delta_tiket_harian,int64,tiket,Selisih jumlah_tiket dibanding transaksi sebelumnya setelah diurutkan tanggal,-7 - 7,0,0,0.0,15,True,turunan
+indikator_wisman,int64,0/1,"Indikator biner: 1 jika asal_pengunjung Mancanegara, 0 jika Domestik",0 - 1,1,0,0.0,2,True,turunan
+total_transaksi_minmax,float64,skala 0-1,"Nilai total_transaksi diskalakan min-max (min 50000.0, max 2000000.0)",0.0 - 1.0,0.0769,0,0.0,24,True,turunan
+total_transaksi_zscore,float64,simpangan baku,"Z-score total_transaksi (mean 545166.67, std 461120.03)",-1.0738 - 3.155,-0.7485,0,0.0,24,True,turunan

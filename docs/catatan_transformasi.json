@@ -1,0 +1,31 @@
+{
+  "sumber_data": "event_budaya_bersih.xlsx",
+  "jumlah_baris": 150,
+  "jumlah_kolom_awal": 10,
+  "jumlah_kolom_akhir": 32,
+  "jumlah_kolom_baru": 22,
+  "daftar_kolom_baru": [
+    "jenis_tiket_raw",
+    "asal_pengunjung_raw",
+    "tanggal_event_raw",
+    "komentar_raw",
+    "tanggal",
+    "tahun",
+    "bulan",
+    "nama_bulan",
+    "kuartal",
+    "hari",
+    "akhir_pekan",
+    "komentar_bersih",
+    "komentar_token",
+    "total_transaksi",
+    "harga_per_menit",
+    "kategori_durasi",
+    "segmen_nilai_transaksi",
+    "tiket_ma7",
+    "delta_tiket_harian",
+    "indikator_wisman",
+    "total_transaksi_minmax",
+    "total_transaksi_zscore"
+  ]
+}
